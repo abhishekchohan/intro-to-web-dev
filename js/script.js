@@ -7,7 +7,7 @@ window.onload = function () {
       event.preventDefault();
 
       if (validateForm()) {
-        console.log("Form is valid.");
+        saveSubmittedData();
       }
     });
 
@@ -100,4 +100,33 @@ function toggleConditionalFields() {
       }
     },
   );
+}
+
+// we are saving the user message details in the local storage
+function saveSubmittedData() {
+  var typeSelection = document.getElementById("inquiry-type").value == "general-inquiry" ? "General Inquiry" : "Pre-Order"
+  var submittedData = {
+    name: document.getElementById("name").value,
+    email: document.getElementById("email").value,
+    type: typeSelection,
+    details: document.getElementById("details").value,
+    date: new Date().toLocaleString()
+  };
+  localStorage.setItem("bakeryContactSubmission", JSON.stringify(submittedData));
+  showSentMessageContainer(submittedData);
+}
+
+// we use the message details to show message to user that thier message was sent
+function showSentMessageContainer(submission) {
+  var form = document.getElementById("inquiry-form");
+  var sentContainer = document.getElementById("sent-container");
+  var sentDetails = document.getElementById("sent-details");
+  form.classList.add("hidden");
+  sentContainer.classList.remove("hidden");
+  sentDetails.innerHTML =
+    "<p><strong>Name:</strong> " + submission.name + "</p>" +
+    "<p><strong>Email:</strong> " + submission.email + "</p>" +
+    "<p><strong>Type:</strong> " + submission.type + "</p>" +
+    "<p><strong>Details:</strong> " + submission.details + "</p>" +
+    "<p><strong>Sent at:</strong> " + submission.date + "</p>";
 }

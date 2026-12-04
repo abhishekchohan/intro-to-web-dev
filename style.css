@@ -230,6 +230,12 @@ main > div:last-child video {
   display: none;
 }
 
+.send-container {
+  border: 2px solid #5d4037;
+  padding: 16px;
+  display: block;
+}
+
 /* media query for mobile styles. */
 @media (max-width: 768px) {
   nav {
