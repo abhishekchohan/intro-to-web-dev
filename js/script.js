@@ -8,12 +8,29 @@ window.onload = function () {
 
       if (validateForm()) {
         saveSubmittedData();
+        // clear the form after submit
+        event.target.reset();
       }
     });
 
     var typeSelection = document.getElementById("inquiry-type");
     typeSelection.addEventListener("change", toggleConditionalFields);
     toggleConditionalFields();
+
+    // find the local storage submission data and display it else hide the container
+    var saved = localStorage.getItem("bakeryContactSubmission");
+    if (saved) {
+      var submission = JSON.parse(saved);
+      showSentMessageContainer(submission);
+    } else {
+      var sentContainer = document.getElementById("sent-container");
+      sentContainer.classList.remove("send-container");
+    }
+  }
+
+  var sendAgain = document.getElementById("send-again");
+  if (sendAgain) {
+    sendAgain.addEventListener("click", showFormAgain);
   }
 };
 
@@ -120,13 +137,46 @@ function saveSubmittedData() {
 function showSentMessageContainer(submission) {
   var form = document.getElementById("inquiry-form");
   var sentContainer = document.getElementById("sent-container");
+  var sendAgainBtn = document.getElementById("send-again");
   var sentDetails = document.getElementById("sent-details");
   form.classList.add("hidden");
+  sentContainer.classList.add("send-container");
   sentContainer.classList.remove("hidden");
+
+  // show send again button if the previous submission present
+  if (sendAgainBtn) {
+    sendAgainBtn.classList.remove("hidden");
+  }
+
   sentDetails.innerHTML =
     "<p><strong>Name:</strong> " + submission.name + "</p>" +
     "<p><strong>Email:</strong> " + submission.email + "</p>" +
     "<p><strong>Type:</strong> " + submission.type + "</p>" +
     "<p><strong>Details:</strong> " + submission.details + "</p>" +
     "<p><strong>Sent at:</strong> " + submission.date + "</p>";
+}
+
+/** This function show the form again to the user, hide the send again button,
+ * and prefill the name and email on the new form along with changing the innerText for message.
+ */
+function showFormAgain() {
+  var form = document.getElementById("inquiry-form");
+  var sentContainer = document.getElementById("sent-container");
+  var sendAgain = document.getElementById("send-again");
+
+  var saved = localStorage.getItem("bakeryContactSubmission");
+
+  // only prefill the name and email, rest of the fields will be empty by default.
+  if (saved) {
+    var submission = JSON.parse(saved);
+    document.getElementById("name").value = submission.name;
+    document.getElementById("email").value = submission.email;
+  }
+
+  sentContainer.classList.add("hidden");
+  form.classList.remove("hidden");
+
+  if (sendAgain) {
+    sendAgain.classList.add("hidden");
+  }
 }
