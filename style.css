@@ -216,6 +216,20 @@ main > div:last-child video {
   margin: 0 auto 20px auto;  
 }
 
+/* form error messages */
+.error {
+  color: #d32f2f;
+  font-weight: bold;
+  font-size: 12px;
+  margin-top: 8px;
+  display: block;
+}
+
+/* hIde form text elements */
+.hidden {
+  display: none;
+}
+
 /* media query for mobile styles. */
 @media (max-width: 768px) {
   nav {
